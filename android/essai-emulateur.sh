@@ -6,6 +6,15 @@ fail() { adb exec-out screencap -p > screens/echec.png; adb logcat -d | grep -E 
 start() { adb logcat -c; adb shell am start -W -n $PKG/.MainActivity || fail launch; for _ in $(seq 1 60); do adb logcat -d -s 71jours | grep -q '71-jours pret' && return 0; sleep 2; done; fail "game never became ready"; }
 link() { local pid; pid=$(adb shell pidof $PKG | tr -d '\r'); adb forward --remove-all; adb forward tcp:9222 localabstract:webview_devtools_remote_"$pid" || fail devtools; sleep 1; }
 play() { node game/tools/play.mjs --cdp http://127.0.0.1:9222 --mode "$MODE" --photos "screens/$1" --blocage 150 --limite 1500 "${@:2}" 2>&1 | tee -a screens/journal.txt; [ "${PIPESTATUS[0]}" = 0 ] || fail "$(tail -1 screens/journal.txt | cut -c1-500)"; }
+# Diagnostic court de l'affichage (message de commit contenant [diag])
+if [ -n "${DIAG:-}" ]; then
+  cap() { adb exec-out screencap -p > "screens/$1.png"; echo "DIAG $1 contraste $(convert "screens/$1.png" -gravity North -crop 90%x20%+0+300 +repage -colorspace Gray -format '%[fx:standard_deviation]' info:)"; }
+  adb shell settings put secure immersive_mode_confirmations confirmed
+  adb install -r out/test.apk || exit 1; start; for t in 0 4 10 20 40; do sleep "$t"; cap "apres-$t"; done; link
+  node game/tools/diag.mjs; cap fin; node game/tools/play.mjs --cdp http://127.0.0.1:9222 --mode soin --a brief --blocage 100; cap brief
+  adb logcat -d | grep -iE "71jours|chromium|gralloc|EGL|GLES" | tail -60 | cut -c1-260
+  for n in apres-0 apres-40 fin brief; do echo "IMG $n $(convert "screens/$n.png" -resize 200x -quality 60 jpg:- | base64 -w0)"; done; exit 0
+fi
 adb shell settings put global airplane_mode_on 1; adb shell svc wifi disable; adb shell svc data disable
 adb install -r out/test.apk || fail install; start; adb exec-out screencap -p > screens/accueil.png
 link; play 1 --a faconner
