@@ -57,7 +57,6 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - run: command -v convert || (sudo apt-get update -q && sudo apt-get install -yq imagemagick)
       - name: Play the chapter on an emulator
-        env: { DIAG: "${{ contains(github.event.head_commit.message, '[diag]') && '1' || '' }}" }
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -74,7 +73,6 @@ jobs:
         with: { name: 'ecrans-${{ matrix.api }}-${{ matrix.mode }}', path: screens }
   publish:
     needs: [build, play]
-    if: "!contains(github.event.head_commit.message, '[diag]')"
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
