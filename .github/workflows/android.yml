@@ -77,8 +77,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: apk, path: out }
+      - uses: actions/download-artifact@v4
+        with: { pattern: ecrans-*, path: ecrans }
+      - run: zip -qr out/captures-emulateur.zip ecrans
       - name: Publish the release
         env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
         run: |
-          gh release create "v0.1.${{ github.run_number }}" out/71-JOURS.apk --target "${{ github.sha }}" --latest --title "71 JOURS 0.1.${{ github.run_number }}" \
-            --notes "Chapitre 5, Étude de fondation superficielle. Télécharger 71-JOURS.apk sur le téléphone, puis l'ouvrir pour l'installer."
+          gh release create "v0.1.${{ github.run_number }}" out/71-JOURS.apk out/captures-emulateur.zip --target "${{ github.sha }}" --latest --title "71 JOURS 0.1.${{ github.run_number }}" \
+            --notes "Chapitre 5, Étude de fondation superficielle. Télécharger 71-JOURS.apk sur le téléphone, puis l'ouvrir pour l'installer. Les captures d'écran des essais sont dans captures-emulateur.zip."

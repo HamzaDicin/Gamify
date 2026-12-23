@@ -79,4 +79,5 @@ table{border-collapse:collapse;width:100%;font-size:17px;background:#fff}td,th{b
 .dessin{width:100%;display:block;background:#fbf8ee;box-shadow:inset 0 0 0 1px var(--trait);touch-action:none;margin:8px 0}
 .barre-pv{display:grid;grid-template-columns:1fr auto;grid-gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--trait)}
 .tampon{display:inline-block;border:3px solid var(--rouge);color:var(--rouge);font:600 24px BarlowC;padding:4px 14px;transform:rotate(-4deg);border-radius:4px;margin:10px 0}
-@media (max-height:640px){.calque{padding-top:16px;max-height:82vh}.pave button{min-height:48px}.titre h1{font-size:58px}}
+@media (max-width:380px){#jauges{grid-gap:4px;padding-left:5px;padding-right:5px}#jauges .tag{padding:0 6px;font-size:18px}#jauges .tag svg.i{width:18px;height:18px;margin-right:3px}}
+@media (max-height:700px){.calque{padding-top:16px;max-height:calc(100vh - 60px)}.pave button{min-height:48px}.titre h1{font-size:58px}}

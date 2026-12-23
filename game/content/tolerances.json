@@ -8,7 +8,7 @@
   "ligature": { "tours": 1.5, "casse": 3.2 },
   "cisaille": { "distanceMain": 0.20 },
   "coulage": { "chuteMax": 1.0, "couche": 0.20, "niveau": 0.02 },
-  "vibration": { "rayon": 0.30, "duree": 1.7, "tropLong": 7.0, "retraitMax": 0.45 },
+  "vibration": { "rayon": 0.30, "duree": 1.7, "tropLong": 10.0, "retraitMax": 0.45 },
   "eau": { "affaissementParLitre": 1.5, "affaissementBase": 12, "resistanceParLitre": 1.5 },
   "cone": { "vitesseMax": 0.55 },
   "cure": { "jours": 7, "minimum": 0.7 },
