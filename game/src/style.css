@@ -4,7 +4,7 @@
 @font-face{font-family:Kalam;src:url(fonts/kalam-400.woff2)}
 :root{--sable:#E9D8B4;--beton:#A9ABA6;--nuit:#12304A;--orange:#FF7A1A;--turq:#1FA7A0;--rouge:#B3261E;--calque:#F7F2E4;--trait:rgba(18,48,74,.24);--encre:#16293a}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{height:100%;overflow:hidden;background:#cdbb98;font:400 17px/1.4 Barlow,sans-serif;color:var(--encre)}
+html,body,button,input{touch-action:manipulation}html,body{height:100%;overflow:hidden;background:#cdbb98;font:400 17px/1.4 Barlow,sans-serif;color:var(--encre)}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0}
 [hidden]{display:none!important}
 #vue{position:fixed;top:0;left:0;width:100%;height:100%;touch-action:none}

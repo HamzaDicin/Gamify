@@ -12,9 +12,7 @@ vue3d() { for _ in $(seq 1 20); do adb exec-out screencap -p > "screens/$1.png";
 adb shell settings put secure immersive_mode_confirmations confirmed; adb shell settings put global hide_error_dialogs 1
 adb shell settings put global airplane_mode_on 1; adb shell svc wifi disable; adb shell svc data disable
 adb install -r out/test.apk || fail install; start; vue3d accueil
-link
-node game/tools/play.mjs --cdp http://127.0.0.1:9222 --mode soin --trace --photos screens/trace --limite 200; for f in $(ls screens/trace/*.jpg | tail -3); do echo "IMG $(basename "$f" .jpg) $(convert "$f" -resize 260x -quality 60 jpg:- | base64 -w0)"; done; exit 0 # DIAG temporaire
-play 1 --a faconner
+link; play 1 --a faconner
 adb shell am force-stop $PKG; sleep 2; start; link; play 2 --suite faconner
 adb logcat -d | grep -E "FATAL EXCEPTION|renderer gone" && fail crash
 # la version publiée : elle s'installe, démarre, survit à une pause et se quitte avec Retour
