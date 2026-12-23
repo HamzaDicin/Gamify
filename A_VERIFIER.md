@@ -58,7 +58,7 @@ Cochez ce qui est juste. Pour changer un nombre, le fichier à modifier est indi
 | ☐ | Gâchée d'un sac : 57 L de sable, 114 L de gravier, 25 L d'eau (soit 3 et 6 caisses de 20 L) | P1-03, calcul |
 | ☐ | Enrobage de la semelle : 5 cm | Cahier |
 | ☐ | Recouvrement des attentes : 60 cm au-dessus de la semelle | Cahier |
-| ☐ | Affaissement : S1 1 à 4 cm, S2 5 à 9, S3 10 à 15, S4 16 et plus. Demandé : S3 | S3 : Cahier ; les autres : norme NF EN 206 |
+| ☐ | Affaissement : S1 1 à 4 cm, S2 5 à 9, S3 10 à 15, S4 16 à 21. Demandé : S3 | S3 : Cahier ; les autres : norme NF EN 206 |
 | ☐ | Cure : 7 jours | P1-03 |
 
 ## 4. Tolérances des gestes (`game/content/tolerances.json`)
