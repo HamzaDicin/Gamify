@@ -1,7 +1,9 @@
 // 71 JOURS : démarrage, accueil, menus.
-import dossier from '../content/dossier-a.json'; import ch05 from '../content/ch05.json'; import prix from '../content/prix.json'; import tol from '../content/tolerances.json';
+import dossier from '../content/dossier-a.json'; import ch05brut from '../content/ch05.json'; import prix from '../content/prix.json'; import tol from '../content/tolerances.json';
 import { Core, V } from './core.js'; import { Maquette } from './maquette.js'; import { Banc } from './banc.js'; import { Son } from './son.js'; import { portrait } from './personnages.js';
 import { E, charger, sauver, effacer } from './sauvegarde.js'; import { ui, $, feuille, jauges, page, surClic, info, el, esc } from './ui.js'; import { chapitre5 } from './ch05.js'; import * as C from './calc.js'; import { valeurs, texte } from './reponses.js';
+// espace insécable avant ? ! : ; pour qu'un « ? » ne parte jamais seul à la ligne
+const ch05 = JSON.parse(JSON.stringify(ch05brut).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'));
 
 const TEST = location.hash === '#test' || localStorage.getItem('essai71') === '1'; if (TEST) window.__t = {};
 charger(); const son = new Son(), core = new Core($('#vue')); ui.son = son; ui.core = core; const maquette = new Maquette(core), banc = new Banc(core, son); banc.dossier = dossier;

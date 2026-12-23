@@ -30,6 +30,11 @@ export function chapitre5(g) {
   const scene3d = () => { banc.montrer(false); m.montrer(false); core.dejaVu = false; };
   const noter = (k, n) => { E.notes[k] = Math.max(0, Math.min(100, Math.round(n))); sauver(); };
 
+  // le trajet vers l'atelier, quand un outil manque : on marche vraiment sur le chantier
+  let heureAvant = 8; ui.trajet = {
+    async debut() { heureAvant = core.heure; core.dejaVu = false; await site({ d: 24, t: V(9, 1, -5), az: -.2, el: .24 }, 13); core.libre = false; this.avance(0, 0); },
+    avance(k, pas) { const o = core.orbite; o.d = 24 - 15 * k; o.el = .24 - .04 * k; o.t.y = 1 + Math.sin(pas / .45 * Math.PI) * .07; },
+    fin() { core.libre = true; core.setHeure(heureAvant); scene3d(); } };
   async function accident() { tp().accident = 1; scene3d(); const ouvrir = await noir('14 h 12', 1600); await site({ d: 34 }, 17.8); m.ouvriers.forEach((w) => { w.userData.mode = 'attend'; w.userData.route = null; }); await ouvrir(); await dit('accident'); effet({ jour: 1, securite: -25, confiance: -6 }); acquis(); m.gens2?.(); const o2 = await noir('Le lendemain', 900); m.montrer(false); await o2(); }
 
   // ---- Une barre complète ----

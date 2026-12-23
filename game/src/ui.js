@@ -14,7 +14,9 @@ function hauteur() { const f = F(), g = $('#geste'); const h = Math.max(f.firstC
 export function feuille(html, cls = '') { const f = F(); f.innerHTML = ''; if (html != null) { const c = el(`<section class="calque ${cls}">${html}</section>`); f.appendChild(c); } hauteur(); setTimeout(hauteur, 320); return f.firstChild; }
 addEventListener('resize', () => ui.core && hauteur());
 export const attends = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const clic = (n, f) => n.addEventListener('click', (e) => { ui.son.reveil(); f(e); });
+// un bouton ne répond que si l'appui a commencé sur lui : le doigt qui lâche « Maintenir » ne presse pas le bouton apparu dessous
+let appui = null; addEventListener('pointerdown', (e) => { appui = e.target; }, true);
+const clic = (n, f) => n.addEventListener('click', (e) => { if (e.detail && !n.contains(appui)) return; ui.son.reveil(); f(e); });
 
 export function jauges(montrer = true) {
   const j = E.jauges, h = $('#jauges'); h.hidden = !montrer; if (!montrer) return; const av = ui.jv || {}; ui.jv = { ...j };

@@ -59,9 +59,9 @@ export class Core {
   }
   regarder(v, duree = 1.4) { // v : {t,d,az,el}
     const o = this.orbite; for (const k of ['min', 'max', 'elMin', 'elMax']) if (v[k] != null) o[k] = v[k];
-    let az = v.az ?? o.az; while (az - o.az > Math.PI) az -= 2 * Math.PI; while (az - o.az < -Math.PI) az += 2 * Math.PI;
-    const but = { t: v.t ?? o.t.clone(), d: v.d ?? o.d, az, el: v.el ?? o.el };
-    if (!duree) { o.t.copy(but.t); o.d = but.d; o.az = but.az; o.el = but.el; this.vue = null; return Promise.resolve(); }
+    const b = this.vue?.a ?? o; let az = v.az ?? b.az; while (az - o.az > Math.PI) az -= 2 * Math.PI; while (az - o.az < -Math.PI) az += 2 * Math.PI;
+    const but = { t: v.t ?? b.t.clone(), d: v.d ?? b.d, az, el: v.el ?? b.el }; // ce qui n'est pas demandé garde la destination en cours, pas le milieu du trajet
+    if (!duree) { o.t.copy(but.t); o.d = but.d; o.az = but.az; o.el = but.el; this.vue?.ok(); this.vue = null; return Promise.resolve(); }
     return new Promise((ok) => { this.vue?.ok(); this.vue = { de: { t: o.t.clone(), d: o.d, az: o.az, el: o.el }, a: but, k: 0, duree, ok }; });
   }
   image(dt, brut) {
