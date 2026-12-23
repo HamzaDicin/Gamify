@@ -73,6 +73,7 @@ jobs:
         with: { name: 'ecrans-${{ matrix.api }}-${{ matrix.mode }}', path: screens }
   publish:
     needs: [build, play]
+    if: false # DIAG temporaire
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
