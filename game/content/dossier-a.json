@@ -1,0 +1,21 @@
+{
+  "id": "A",
+  "nom": "Villa R+1, Balbala",
+  "terrain": { "largeur": 30, "profondeur": 24, "villaX": 12, "villaY": 10 },
+  "trame": { "travesX": [4, 4, 4], "travesY": [5, 5] },
+  "materiaux": { "fc28": 25, "fe": 500, "gammaS": 1.15, "beton": 25 },
+  "charges": {
+    "terrasse": { "G": 6.90, "Q": 1.0 },
+    "etage": { "G": 6.04, "Q": 1.5 },
+    "retombee": { "b": 0.20, "h": 0.30 }
+  },
+  "poteau": { "cote": 0.25, "hEtage": 3.0, "hRdc": 4.0, "lf": 2.80, "barres": 4, "diametre": 12, "hBarre": 4.60, "enrobage": 0.03, "espacementCadre": 0.15, "dCadre": 6, "crochetCadre": 0.10, "recouvrement": 0.60 },
+  "semelle": {
+    "qRapport": 250, "qReel": 200, "h": 0.35, "enrobage": 0.05, "proprete": 0.05, "debordProprete": 0.10,
+    "filanteN": 125, "nombreCentrales": 2,
+    "attente": { "nombre": 4, "diametre": 12, "L": 0.90, "l": 0.25 }
+  },
+  "acier": { "diametres": [6, 8, 10, 12, 14, 16, 20], "barreCommerciale": 12 },
+  "beton": { "ciment": 350, "sac": 50, "sable": 400, "gravier": 800, "eau": 175, "affaissement": [10, 15] },
+  "horaire": { "heuresParJour": 8, "coutHoraire": 900 }
+}

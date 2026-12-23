@@ -1,0 +1,243 @@
+{
+  "titre": "Étude de fondation superficielle",
+  "numero": 5,
+  "seances": [
+    { "id": "ouverture", "nom": "Jour 9, 5 h 40", "matiere": "Chantier" },
+    { "id": "s1", "nom": "Séance 1. Rôle, types, plan de fondation", "matiere": "EDC 01" },
+    { "id": "s2", "nom": "Séance 2. Charge, sol, dimensions", "matiere": "EDC 01" },
+    { "id": "s3", "nom": "Séance 3. Hauteur et armatures", "matiere": "EDC 01" },
+    { "id": "s4", "nom": "Séance 4. Dessin de la section", "matiere": "EDC 01 + EDC 05" },
+    { "id": "tp4", "nom": "TP 4. Couper et façonner les aciers", "matiere": "TP" },
+    { "id": "tp5", "nom": "TP 5. Assembler la nappe", "matiere": "TP" },
+    { "id": "arret", "nom": "Le point d'arrêt", "matiere": "Contrôle" },
+    { "id": "tp3", "nom": "TP 3. Mortier et béton", "matiere": "TP" },
+    { "id": "tp7", "nom": "TP 7. Couler, vibrer, curer", "matiere": "TP" },
+    { "id": "fin", "nom": "Décoffrage", "matiere": "Chantier" }
+  ],
+  "dialogues": {
+    "arrivee": [
+      ["narrateur", "Balbala, jour 9. Les fouilles sont ouvertes depuis hier soir."],
+      ["kadra", "{prenom}, tu es à l'heure. C'est déjà une qualité."],
+      ["kadra", "Aujourd'hui, on décide de ce que personne ne verra plus jamais : les semelles."],
+      ["warsama", "Moi c'est Warsama. C'est mon premier chantier. On fait quoi si on se trompe là-dessous ?"],
+      ["kadra", "Regarde le bâtiment d'à côté. Et puis regarde ton plan."]
+    ],
+    "brief": [
+      ["robleh", "Salut chef ! Le camion de ciment attend ton feu vert, et les gars attendent leur poste."],
+      ["kadra", "Une minute, pas deux. Qui fait quoi, qu'est-ce qui arrive, et qu'est-ce qui peut tuer quelqu'un aujourd'hui ?"]
+    ],
+    "role": [
+      ["kadra", "Avant de calculer, regarde. Voici un poteau posé sur le sol de Balbala."],
+      ["kadra", "Change la largeur de sa base, puis charge. Je ne dis rien, le sol parle."]
+    ],
+    "roleApres": [
+      ["warsama", "Donc la semelle, c'est une chaussure pour marcher dans le sable ?"],
+      ["kadra", "C'est la meilleure définition que j'ai entendue. Même charge, plus de surface, moins de pression."]
+    ],
+    "plan": [
+      ["kadra", "Le plan de fondation. SI pour semelle isolée, SF pour semelle filante. Montre-moi que tu sais lire."]
+    ],
+    "note": [
+      ["kadra", "Ma note de calcul, pour le poteau central : Nser = {N} kN, Nu = {Nu} kN."],
+      ["kadra", "Le rapport de sol annonce {q0} kN/m². À toi de donner une taille à cette semelle."]
+    ],
+    "noteApres": [
+      ["kadra", "{a0} m de côté. C'est aussi ce que dit le plan. On prépare la commande."],
+      ["robleh", "Enfin ! Je sors les règles et on trace."]
+    ],
+    "sol": [
+      ["technicien", "Bonjour. Laboratoire de sol. J'ai refait l'essai au fond de votre fouille ce matin."],
+      ["technicien", "Le sol réel donne {q1} kN/m², pas {q0}. Il y a une poche de sable plus lâche ici."],
+      ["technicien", "C'est la même qu'à côté, d'ailleurs. Je l'avais déjà vue dans les archives."],
+      ["narrateur", "Kadra regarde le bâtiment fissuré. Elle ne répond pas."]
+    ],
+    "tentation": [
+      ["robleh", "Écoute. On coule quand même en {a0}. Dans deux jours c'est sous la terre, personne ne verra."],
+      ["robleh", "Agrandir, c'est recommander l'acier, le béton… Et la toupie est réservée. À toi de voir, chef."]
+    ],
+    "refus": [
+      ["robleh", "Bon. Tu es le chef. Mais tu l'expliques à Kadra."],
+      ["kadra", "Il n'y a rien à m'expliquer. Refais le calcul, je t'attends."]
+    ],
+    "accord": [
+      ["robleh", "Voilà quelqu'un qui avance ! Les gars, on coule."],
+      ["narrateur", "Deux semelles sont coulées en {a0} m avant midi."],
+      ["technicien", "J'ai le vérin dans le camion. Je peux faire un essai de chargement sur la première ?"]
+    ],
+    "accordApres": [
+      ["narrateur", "Personne ne parle. On entend seulement le vent dans les bâches."],
+      ["kadra", "Le sol ne lit pas le planning de Robleh. On casse, on évacue, et tu refais le calcul."]
+    ],
+    "commande": [
+      ["kadra", "Une semelle plus grande, c'est une commande plus grande. Mets-la à jour avant que la toupie parte."]
+    ],
+    "commandeApres": [
+      ["robleh", "Bon de commande modifié. Le magasinier râle, mais il râle toujours."]
+    ],
+    "hauteur": [
+      ["kadra", "Tu as la surface. Maintenant, empêche le poteau de passer au travers."]
+    ],
+    "acier": [
+      ["kadra", "Sous la charge, la semelle veut se plier comme une feuille. Où est-ce qu'elle va s'ouvrir ?"],
+      ["warsama", "En dessous ?"],
+      ["kadra", "Calcule combien d'acier il faut pour l'en empêcher. Ensuite, tu choisis dans le tableau."]
+    ],
+    "banc": [
+      ["kadra", "Le banc d'essai est libre. Ici, casser est gratuit, alors casse."],
+      ["kadra", "Quand tu seras sûr de ton étude, essaie la semelle que tu veux vraiment construire."]
+    ],
+    "dessin": [
+      ["kadra", "Un calcul qui n'est pas dessiné n'arrive jamais jusqu'au chantier. Dessine-moi la coupe."],
+      ["kadra", "Ce que tu dessines, l'atelier le fabrique. Exactement."]
+    ],
+    "atelier": [
+      ["kadra", "L'atelier. Prends ce qu'il te faut au mur, et rien d'autre."],
+      ["kadra", "Chaque oubli, c'est un aller-retour au soleil."]
+    ],
+    "coupe": [
+      ["kadra", "Une barre du lit inférieur, avec un crochet à chaque bout. Combien de longueur je coupe ?"]
+    ],
+    "faconnageSeul": [
+      ["kadra", "Maintenant une attente. HA12, un seul pli, et je ne dis plus rien."]
+    ],
+    "modele": [
+      ["warsama", "Je peux copier la tienne pour les autres ? Je fais exactement pareil."],
+      ["kadra", "Exactement pareil. Alors j'espère qu'elle est bonne."]
+    ],
+    "accident": [
+      ["narrateur", "Le bruit de la lame. Puis plus rien."],
+      ["narrateur", "La main de Warsama était trop près. Il est au dispensaire, le chantier est arrêté."],
+      ["kadra", "Il garde ses doigts. Il aurait pu ne pas les garder. Rentre chez toi, on reprend demain."]
+    ],
+    "nappe": [
+      ["warsama", "Je t'ai apporté les barres. Je mets les suivantes comme tu mets les premières."]
+    ],
+    "arret": [
+      ["robleh", "La deuxième semelle est prête, mes gars l'ont faite hier. Signe, et on coule les deux."],
+      ["kadra", "Point d'arrêt. Personne ne coule sans ta signature. Regarde avant de signer."]
+    ],
+    "arretSigne": [
+      ["robleh", "Parfait. Signature, et on n'en parle plus."],
+      ["warsama", "Chef… je crois que… Non, rien."]
+    ],
+    "arretBon": [
+      ["robleh", "Quatre défauts ? Les gars étaient pressés. Bon, je reprends tout."],
+      ["kadra", "Une demi-journée perdue. Une villa gagnée."]
+    ],
+    "beton": [
+      ["kadra", "La toupie vient pour les filantes. Les deux centrales, on les fait à la bétonnière."],
+      ["kadra", "Un sac de ciment par gâchée, à 350 kg par mètre cube. Le CCTP demande la classe S3."]
+    ],
+    "gachee": [
+      ["robleh", "Mets un bon coup d'eau, ça coule tout seul. Mes gars te diront merci."]
+    ],
+    "coulage": [
+      ["kadra", "Béton par couches, de près, et tu vibres. Plonge vite, remonte lentement."]
+    ],
+    "cure": [
+      ["kadra", "38 degrés et du vent. Le béton a soif pendant sept jours."]
+    ],
+    "decoffrage": [
+      ["kadra", "Bien. Voyons ce que tu as vraiment construit."]
+    ],
+    "messageDefaut": [
+      ["warsama", "Chef, j'ai une photo de la deuxième semelle, avant le coulage. Je ne savais pas à qui la montrer."],
+      ["narrateur", "Sur la photo, on voit ce que tu as signé sans le voir."]
+    ],
+    "aveu": [
+      ["kadra", "Tu aurais pu garder cette photo pour toi. On ouvre, on répare, et on avance."]
+    ],
+    "silence": [
+      ["narrateur", "Tu ranges le téléphone. La terre recouvre la semelle."]
+    ],
+    "fin": [
+      ["kadra", "Les attentes sont debout. Demain, le poteau."],
+      ["warsama", "Chef, ce nombre, {N} kN. Il vient d'où ?"],
+      ["narrateur", "Tu ouvres la bouche pour répondre. Et tu ne sais pas."]
+    ]
+  },
+  "brief": {
+    "equipes": { "consigne": "Qui prépare les aciers à l'ombre de l'atelier ?", "choix": [
+      { "id": "warsama", "texte": "Warsama, avec un ferrailleur expérimenté", "effet": { "confiance": 2 }, "reponse": "Il apprend, et il n'est pas seul." },
+      { "id": "seul", "texte": "Warsama tout seul, il ira plus vite", "effet": { "securite": -4 }, "reponse": "Seul à la cisaille, le premier jour." },
+      { "id": "robleh", "texte": "Robleh, il connaît tout", "effet": { "budget": -4500 }, "reponse": "Alors personne ne surveille les fouilles." } ] },
+    "livraison": { "consigne": "Quelle livraison confirmes-tu pour ce matin ?", "choix": [
+      { "id": "acier", "texte": "Barres HA et cales d'enrobage", "effet": { "confiance": 1 }, "reponse": "L'atelier peut démarrer." },
+      { "id": "parpaing", "texte": "Les parpaings du rez-de-chaussée", "effet": { "budget": -9000 }, "reponse": "Les palettes bloquent la piste jusqu'à midi." },
+      { "id": "carrelage", "texte": "Le carrelage, il est en promotion", "effet": { "budget": -9000, "confiance": -2 }, "reponse": "Soixante jours au soleil et dans la poussière." } ] },
+    "risque": { "consigne": "Le risque principal d'aujourd'hui ?", "choix": [
+      { "id": "fouille", "texte": "Les fouilles ouvertes : chute et éboulement", "effet": { "securite": 3 }, "reponse": "On balise, on taluterait au-delà de 1,30 m, rien au bord." },
+      { "id": "grue", "texte": "La grue, comme toujours", "effet": { "securite": -2 }, "reponse": "Elle ne lève rien ce matin. Quelqu'un a trébuché au bord d'une fouille." },
+      { "id": "peinture", "texte": "Les vapeurs de peinture", "effet": { "securite": -4 }, "reponse": "Dans cinquante jours, oui. Quelqu'un a trébuché au bord d'une fouille." } ] }
+  },
+  "plan": [
+    { "id": "si", "consigne": "Touche une semelle isolée.", "cible": "SI", "mauvais": "Elle suit tout le mur, d'un angle à l'autre. Est-ce qu'elle est isolée ?" },
+    { "id": "sf", "consigne": "Touche une semelle filante.", "cible": "SF", "mauvais": "Celle-ci ne porte qu'un seul poteau." },
+    { "id": "poteau", "consigne": "Touche le poteau qui descend sur une semelle isolée.", "cible": "P", "mauvais": "Le poteau est le petit carré noirci au milieu de la semelle." },
+    { "id": "cote", "consigne": "Touche la cote qui donne la largeur de la semelle filante.", "cible": "CF", "mauvais": "Suis les lignes d'attache : cette cote mesure autre chose." }
+  ],
+  "questions": [
+    { "id": "S0", "titre": "Surface de la semelle", "enonce": "Quelle surface faut-il au minimum pour que le sol porte la charge ?", "donnees": [["Nser", "{N} kN"], ["q adm (rapport)", "{q0} kN/m²"]], "unites": ["m", "m²", "kN", "kN/m²"], "attendu": 1.387,
+      "robleh": "Tu divises, chef. La charge par le sol. Moi je mets toujours en kN.", "kadra": "Si 1 m² porte {q0} kN, combien de m² pour porter {N} kN ?", "etapes": ["S = N / q adm", "S = {N} / {q0}", "S = {S0} m²"],
+      "variante": { "enonce": "Une charge de 300 kN arrive sur un sol à 240 kN/m². Quelle surface ?", "donnees": [300, 240], "attendu": 1.25 } },
+    { "id": "a0", "titre": "Côté de la semelle", "enonce": "La semelle est carrée. Quel côté, arrondi aux 5 cm supérieurs ?", "donnees": [["S", "{S0} m²"], ["Forme", "carrée"], ["Arrondi", "5 cm au-dessus"]], "unites": ["m", "m²", "cm²", "kN"], "attendu": 1.2,
+      "robleh": "Racine de {S0}. Ça fait 1,18, tu arrondis à 1,15 pour gagner du béton.", "kadra": "Un carré de côté a fait quelle surface ? Et si tu arrondis en dessous, que devient la surface ?", "etapes": ["a = √S", "a = √{S0} = {r0} m", "Arrondi aux 5 cm supérieurs : a = {a0} m"],
+      "variante": { "enonce": "Une autre semelle carrée demande 1,10 m². Quel côté, aux 5 cm supérieurs ?", "donnees": [1.10], "attendu": 1.05 } },
+    { "id": "sigma0", "titre": "Vérification de la contrainte", "enonce": "Quelle contrainte la semelle de {a0} × {a0} m applique-t-elle au sol ?", "donnees": [["Nser", "{N} kN"], ["a", "{a0} m"], ["q adm", "{q0} kN/m²"]], "unites": ["kN", "kN/m²", "kN/m", "m²"], "attendu": 240.8,
+      "robleh": "La charge divisée par la surface. Pas par le côté, je me suis fait avoir une fois.", "kadra": "Quelle est la surface réelle, maintenant que tu as arrondi ? Que reçoit chaque m² ?", "etapes": ["σ = N / (a × a)", "σ = {N} / ({a0} × {a0})", "σ = {s0} kN/m² ≤ {q0} kN/m²"],
+      "variante": { "enonce": "300 kN sur une semelle de 1,25 × 1,25 m. Quelle contrainte ?", "donnees": [300, 1.25], "attendu": 192 } },
+    { "id": "S1", "titre": "Nouvelle surface", "enonce": "Le sol a changé, pas la charge. Quelle surface faut-il maintenant ?", "donnees": [["Nser", "{N} kN"], ["q adm (mesuré)", "{q1} kN/m²"]], "unites": ["m", "m²", "kN", "kN/m²"], "attendu": 1.734,
+      "robleh": "Même calcul, l'autre sol. Tu vas voir, c'est à peine plus.", "kadra": "Le sol porte moins. La surface doit-elle grandir ou diminuer ?", "etapes": ["S = N / q adm", "S = {N} / {q1}", "S = {S1} m²"],
+      "variante": { "enonce": "280 kN sur un sol à 160 kN/m². Quelle surface ?", "donnees": [280, 160], "attendu": 1.75 } },
+    { "id": "a1", "titre": "Nouveau côté", "enonce": "Quel côté pour la nouvelle semelle, aux 5 cm supérieurs ?", "donnees": [["S", "{S1} m²"], ["Forme", "carrée"]], "unites": ["m", "m²", "cm²", "kN"], "attendu": 1.35,
+      "robleh": "Racine, puis au-dessus. 1,30, c'est presque pareil, non ?", "kadra": "{r1} m. Quelle est la première dimension du mètre, de 5 en 5, qui le dépasse ?", "etapes": ["a = √S", "a = √{S1} = {r1} m", "Arrondi aux 5 cm supérieurs : a = {a1} m"],
+      "variante": { "enonce": "Une semelle carrée demande 2,00 m². Quel côté, aux 5 cm supérieurs ?", "donnees": [2.0], "attendu": 1.45 } },
+    { "id": "sigma1", "titre": "Nouvelle vérification", "enonce": "Quelle contrainte sous la semelle de {a1} × {a1} m ?", "donnees": [["Nser", "{N} kN"], ["a", "{a1} m"], ["q adm", "{q1} kN/m²"]], "unites": ["kN", "kN/m²", "kN/m", "m²"], "attendu": 190.3,
+      "robleh": "La charge sur la surface, comme tout à l'heure.", "kadra": "Combien de m² touchent vraiment le sol ? Et combien de kN pour chacun ?", "etapes": ["σ = N / (a × a)", "σ = {N} / ({a1} × {a1})", "σ = {s1} kN/m² ≤ {q1} kN/m²"],
+      "variante": { "enonce": "280 kN sur une semelle de 1,35 × 1,35 m. Quelle contrainte ?", "donnees": [280, 1.35], "attendu": 153.6 } },
+    { "id": "filante", "titre": "La semelle filante", "enonce": "Le mur de façade apporte {Nf} kN par mètre. Quelle largeur de semelle filante, aux 5 cm supérieurs ?", "donnees": [["N", "{Nf} kN/m"], ["q adm", "{q1} kN/m²"], ["Au plan", "{f0} m"]], "unites": ["m", "m²", "kN/m", "kN"], "attendu": 0.65,
+      "robleh": "Laisse {f0}, c'est écrit sur le plan. Le plan, c'est le plan.", "kadra": "Prends 1 m de mur. Quelle surface de sol faut-il sous ce mètre-là ?", "etapes": ["Pour 1 m de mur : largeur = N / q adm", "largeur = {Nf} / {q1} = {fbrut} m", "Arrondi aux 5 cm supérieurs : {f1} m"],
+      "variante": { "enonce": "Un mur apporte 90 kN/m sur un sol à 160 kN/m². Quelle largeur, aux 5 cm supérieurs ?", "donnees": [90, 160], "attendu": 0.6 } },
+    { "id": "volume", "titre": "Béton d'une semelle", "enonce": "Quel volume de béton pour une semelle centrale, avec h = {h} m ?", "donnees": [["a", "{a1} m"], ["h", "{h} m"], ["Ancienne commande", "{V0} m³"]], "unites": ["m", "m²", "m³", "sacs"], "attendu": 0.638,
+      "robleh": "Longueur, largeur, hauteur. Trois nombres, chef, pas deux.", "kadra": "Quelle est l'aire de la base ? Et sur quelle hauteur ?", "etapes": ["V = a × a × h", "V = {a1} × {a1} × {h}", "V = {V1} m³"],
+      "variante": { "enonce": "Une semelle de 1,10 × 1,10 m, haute de 0,30 m. Quel volume ?", "donnees": [1.1, 0.3], "attendu": 0.363 } },
+    { "id": "sacs", "titre": "Ciment à commander", "enonce": "Combien de sacs de 50 kg pour les DEUX semelles centrales ?", "donnees": [["V d'une semelle", "{V1} m³"], ["Dosage", "350 kg/m³"], ["Sac", "50 kg"]], "unites": ["kg", "sacs", "m³", "L"], "attendu": 9,
+      "robleh": "Compte 4 ou 5 sacs, on se débrouille toujours.", "kadra": "Combien de semelles ? Combien de kg ? Et peut-on acheter un morceau de sac ?", "etapes": ["V = 2 × {V1} = {V2} m³", "Ciment = {V2} × 350 = {kg} kg", "{kg} / 50 = {brutSacs}, donc {sacs} sacs"],
+      "variante": { "enonce": "Il faut 2,00 m³ de béton à 350 kg/m³. Combien de sacs de 50 kg ?", "donnees": [2.0], "attendu": 14 } },
+    { "id": "hMin", "titre": "Hauteur minimale", "enonce": "Quelle hauteur minimale, avec la règle des bielles ?", "donnees": [["a", "{a1} m"], ["b (poteau)", "{b} m"], ["Règle", "h ≥ (a − b) / 4 + 0,05"]], "unites": ["m", "m²", "cm²", "kN"], "attendu": 0.325,
+      "robleh": "D'habitude je mets 25 cm partout. Ça passe.", "kadra": "De combien la semelle dépasse-t-elle du poteau en tout ? Prends-en le quart, puis pense à l'enrobage.", "etapes": ["h ≥ (a − b) / 4 + 0,05", "h ≥ ({a1} − {b}) / 4 + 0,05", "h ≥ {hMin} m, on retient {h} m"],
+      "variante": { "enonce": "Semelle de 1,65 m sous un poteau de 0,25 m. Hauteur minimale ?", "donnees": [1.65, 0.25], "attendu": 0.4 } },
+    { "id": "As", "titre": "Section d'acier", "enonce": "Quelle section d'acier faut-il dans chaque sens ?", "donnees": [["Nu", "{Nu} kN"], ["a − b", "{a1} − {b} m"], ["d", "{d} m"], ["fsu", "{fsu} kN/cm²"], ["Règle", "As = Nu (a − b) / (8 d fsu)"]], "unites": ["cm²", "m²", "kN", "mm"], "attendu": 5.01,
+      "robleh": "Prends Nser, c'est plus petit, ça fait moins d'acier.", "kadra": "Pour la résistance, quelle charge utilise-t-on : ELS ou ELU ? As-tu bien divisé par 8, par d ET par fsu ?", "etapes": ["As = Nu × (a − b) / (8 × d × fsu)", "As = {Nu} × ({a1} − {b}) / (8 × {d} × {fsu})", "As = {As} cm² dans chaque sens"],
+      "variante": { "enonce": "Nu = 400 kN, a = 1,25 m, b = 0,25 m, d = 0,30 m, fsu = 43,48 kN/cm². Quelle section ?", "donnees": [400, 1.25, 0.25, 0.3], "attendu": 3.833 } },
+    { "id": "coupeLit", "titre": "Longueur de coupe du lit", "enonce": "Barre HA{D} à deux crochets, longueur projetée {Lp} m. Quelle longueur coupes-tu ?", "donnees": [["Longueur projetée", "{Lp} m"], ["Ø", "{D} mm"], ["Deux crochets", "+ 16 Ø"]], "unites": ["m", "cm²", "kg", "mm"], "attendu": 1.41,
+      "robleh": "{Lp}, comme la semelle moins l'enrobage. Les crochets, tu les prends dedans.", "kadra": "Combien mesurent 16 Ø en mètres ? La barre pliée doit encore faire {Lp} m.", "etapes": ["L = longueur projetée + 16 Ø", "16 × {D} mm = {croch} m", "L = {Lp} + {croch} = {Lb} m"],
+      "variante": { "enonce": "Barre HA12 à deux crochets, longueur projetée 1,50 m. Quelle longueur de coupe ?", "donnees": [1.5, 12], "attendu": 1.692 } },
+    { "id": "coupeAttente", "titre": "Longueur de coupe d'une attente", "enonce": "Attente HA12 pliée à 90° : {L} m et {l} m. Quelle longueur coupes-tu ?", "donnees": [["L", "{L} m"], ["l", "{l} m"], ["Ø", "12 mm"], ["Un coude à 90°", "− 2,5 Ø"]], "unites": ["m", "cm²", "kg", "mm"], "attendu": 1.12,
+      "robleh": "{L} plus {l}, terminé. Le reste, c'est de la théorie.", "kadra": "La barre prend un raccourci dans le virage. De combien ?", "etapes": ["Longueur = (L + l) − 2,5 Ø", "2,5 × 12 mm = 30 mm = 0,03 m", "({L} + {l}) − 0,03 = {La} m"],
+      "variante": { "enonce": "Équerre HA10 : 0,60 m et 0,20 m. Quelle longueur de coupe ?", "donnees": [0.6, 0.2, 10], "attendu": 0.775 } },
+    { "id": "sable", "titre": "La gâchée d'un sac", "enonce": "Pour 1 m³ : 350 kg de ciment et 400 L de sable. Combien de litres de sable pour un sac de 50 kg ?", "donnees": [["Ciment", "50 kg"], ["Dosage", "350 kg/m³"], ["Sable", "400 L/m³"]], "unites": ["L", "m²", "kg", "sacs"], "attendu": 57.14,
+      "robleh": "Six seaux de dix litres, à peu près. Ça, je te le jure, c'est vrai.", "kadra": "Un sac, c'est quelle part des 350 kg ?", "etapes": ["Un sac fait 50 / 350 = {Vg} m³ de béton", "Sable = 400 × 50 / 350", "Sable = {sable} L (gravier : {gravier} L, eau : {eau} L)"],
+      "variante": { "enonce": "Et avec un sac de 25 kg ?", "donnees": [25], "attendu": 28.57 } }
+  ],
+  "outils": [
+    { "id": "casque", "nom": "Casque", "epi": true, "utile": true }, { "id": "chaussures", "nom": "Chaussures", "epi": true, "utile": true }, { "id": "gants", "nom": "Gants", "epi": true, "utile": true }, { "id": "lunettes", "nom": "Lunettes", "epi": true, "utile": true },
+    { "id": "metre", "nom": "Mètre", "utile": true }, { "id": "craie", "nom": "Craie", "utile": true }, { "id": "equerre", "nom": "Équerre", "utile": true }, { "id": "tenaille", "nom": "Tenaille", "utile": true }, { "id": "fil", "nom": "Fil recuit", "utile": true }, { "id": "cales", "nom": "Cales 5 cm", "utile": true },
+    { "id": "truelle", "nom": "Truelle", "utile": false }, { "id": "rouleau", "nom": "Rouleau", "utile": false }
+  ],
+  "defauts": [
+    { "id": "cales", "nom": "Cales manquantes", "constat": "Le lit d'acier touche le béton de propreté.", "suite": "Sans enrobage, le sel de Balbala rouille l'acier, et la rouille fait éclater le béton." },
+    { "id": "diametre", "nom": "Mauvais diamètre", "constat": "Deux barres sont en HA8 au lieu de HA{D}.", "suite": "Moins d'acier : la semelle se fend par le dessous." },
+    { "id": "recouvrement", "nom": "Recouvrement trop court", "constat": "Une attente dépasse de 35 cm au lieu de 60 cm.", "suite": "Le poteau n'est plus vraiment attaché à sa semelle." },
+    { "id": "proprete", "nom": "Fouille sale", "constat": "Terre et gravats au fond, sur le béton de propreté.", "suite": "La semelle repose sur du mou : elle tasse." }
+  ],
+  "carnet": [
+    { "titre": "Semelle isolée : la surface", "formule": "S = N / q adm     a = √S, arrondi aux 5 cm supérieurs", "exemple": "Avec N = 180 kN et q = 150 kN/m² : S = 1,20 m², √1,20 = 1,095, donc a = 1,10 m. Vérification : σ = 180 / 1,21 = 148,8 ≤ 150." },
+    { "titre": "Semelle filante : la largeur", "formule": "largeur = N (par mètre) / q adm", "exemple": "Avec N = 60 kN/m et q = 150 kN/m² : 0,40 m." },
+    { "titre": "La hauteur", "formule": "h ≥ (a − b) / 4 + 0,05", "exemple": "Avec a = 1,05 et b = 0,25 : h ≥ 0,25 m." },
+    { "titre": "Les armatures", "formule": "As = Nu × (a − b) / (8 × d × fsu)     d = h − enrobage     fsu = fe / 1,15 = 43,48 kN/cm²", "exemple": "Avec Nu = 250 kN, a = 1,05, b = 0,25, d = 0,20 : As = 2,87 cm²." },
+    { "titre": "Longueurs de coupe", "formule": "Deux crochets : longueur projetée + 16 Ø     Coude à 90° : (L + l) − 2,5 Ø", "exemple": "HA8, 1,00 m projeté : 1,00 + 0,128 = 1,13 m." },
+    { "titre": "Béton à 350 kg/m³", "formule": "1 m³ = 7 sacs, 400 L de sable, 800 L de gravier, 175 L d'eau", "exemple": "Pour 0,50 m³ : 3,5 donc 4 sacs, 200 L de sable, 400 L de gravier, 88 L d'eau." },
+    { "titre": "Affaissement au cône", "formule": "S1 : 1 à 4 cm     S2 : 5 à 9 cm     S3 : 10 à 15 cm     S4 : 16 à 21 cm", "exemple": "Le béton descend de 30 cm à 24 cm : affaissement 6 cm, classe S2." }
+  ]
+}

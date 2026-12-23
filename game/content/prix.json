@@ -1,0 +1,11 @@
+{
+  "_note": "Tous les prix et pourcentages sont des EXEMPLES. À valider par l'enseignant.",
+  "monnaie": "DJF",
+  "parpaing": 150, "sacCiment": 1500, "sable": 4000, "gravier": 5000, "acierKg": 220,
+  "mortier": { "sacs": 7, "sable": 1.10 },
+  "mur": { "parpaingsM2": 12.5, "perte": 1.05, "mortierM3": 0.015, "tu": 1.6 },
+  "fc": 0.12, "fo": 0.02, "fg": 0.15, "ba": 0.08,
+  "provisionAleas": 600000,
+  "journeeEquipe": 57600,
+  "chutes": { "acier": 1200, "gachee": 4500, "demolitionSemelle": 85000 }
+}

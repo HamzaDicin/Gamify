@@ -1,0 +1,11 @@
+node_modules/
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.idsig
+# le jeu assemblé est fabriqué par game/tools/build.mjs
+android/app/src/main/assets/www/
+screens/
+.idea/

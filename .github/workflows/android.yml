@@ -1,0 +1,84 @@
+name: Android
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm, cache-dependency-path: game/package-lock.json }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - name: Test the calculations and bundle the game
+        working-directory: game
+        run: npm ci && npm test && npm run build
+      - name: Build the app
+        working-directory: android
+        shell: bash
+        run: |
+          chmod +x gradlew
+          for try in 1 2 3; do # downloads can fail for a moment
+            if ./gradlew --no-daemon lintDebug assembleDebug assembleRelease 2>&1 | tee build.log; then
+              mkdir -p ../out; cp app/build/outputs/apk/debug/app-debug.apk ../out/test.apk; cp app/build/outputs/apk/release/app-release.apk ../out/71-JOURS.apk; ls -l ../out
+              [ "$(stat -c %s ../out/71-JOURS.apk)" -lt 60000000 ] || { echo "::error::APK over 60 MB"; exit 1; }
+              exit 0
+            fi
+            echo "::warning::try $try: $(grep -A4 -E 'went wrong|Exception|error:' build.log | tr '\n' ' ' | cut -c1-700)"; sleep 20
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out }
+  play:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, mode: soin }
+          - { api: 34, mode: negligent }
+          - { api: 34, mode: faux }
+          - { api: 30, mode: soin }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Play the chapter on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          ram-size: 3072M
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: bash android/essai-emulateur.sh ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'ecrans-${{ matrix.api }}-${{ matrix.mode }}', path: screens }
+  publish:
+    needs: [build, play]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - name: Publish the release
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          gh release create "v0.1.${{ github.run_number }}" out/71-JOURS.apk --target "${{ github.sha }}" --latest --title "71 JOURS 0.1.${{ github.run_number }}" \
+            --notes "Chapitre 5, Étude de fondation superficielle. Télécharger 71-JOURS.apk sur le téléphone, puis l'ouvrir pour l'installer."

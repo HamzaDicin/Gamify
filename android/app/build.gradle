@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+// Clé de test, la même à chaque envoi : une nouvelle version s'installe par-dessus l'ancienne sans perdre la partie.
+// Pour Google Play, il faudra une vraie clé, gardée hors du dépôt.
+android {
+    namespace 'dj.hamza.chantier71'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'dj.hamza.chantier71'
+        minSdk 24
+        targetSdk 36
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "0.1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    signingConfigs { test { storeFile file('../chantier71.keystore'); storePassword 'chantier71'; keyAlias 'chantier71'; keyPassword 'chantier71' } }
+    buildTypes { debug { signingConfig signingConfigs.test }; release { minifyEnabled false; signingConfig signingConfigs.test } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress 'woff2' }
+    lint { abortOnError true; checkReleaseBuilds true; disable 'DiscouragedApi', 'LockedOrientationActivity', 'SourceLockedOrientationActivity', 'GestureBackNavigation' }
+}

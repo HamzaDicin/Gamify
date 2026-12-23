@@ -1,0 +1,18 @@
+{ "taches": [
+  { "code": "A", "nom": "Installation de chantier", "forfait": 5, "effectif": 4, "apres": [] },
+  { "code": "B", "nom": "Terrassements", "q": 85, "u": "m³", "tu": 2.0, "effectif": 6, "apres": ["A"] },
+  { "code": "C", "nom": "Fondations BA", "q": 22, "u": "m³", "tu": 12.0, "effectif": 8, "apres": ["B"] },
+  { "code": "D", "nom": "Réseaux enterrés", "forfait": 4, "effectif": 3, "apres": ["B"] },
+  { "code": "E", "nom": "Soubassement + dallage", "q": 120, "u": "m²", "tu": 1.2, "effectif": 6, "apres": ["C", "D"] },
+  { "code": "F", "nom": "Poteaux + maçonnerie RDC", "q": 190, "u": "m²", "tu": 1.6, "effectif": 8, "apres": ["E"] },
+  { "code": "G", "nom": "Poutres + dalle haute RDC", "q": 26, "u": "m³", "tu": 14.0, "effectif": 10, "apres": ["F"] },
+  { "code": "H", "nom": "Poteaux + maçonnerie étage", "q": 175, "u": "m²", "tu": 1.6, "effectif": 8, "apres": ["G"] },
+  { "code": "I", "nom": "Dalle terrasse", "q": 24, "u": "m³", "tu": 14.0, "effectif": 10, "apres": ["H"] },
+  { "code": "J", "nom": "Étanchéité terrasse", "q": 130, "u": "m²", "tu": 0.5, "effectif": 3, "apres": ["I"] },
+  { "code": "K", "nom": "Plomberie + électricité", "forfait": 10, "effectif": 4, "apres": ["H"] },
+  { "code": "L", "nom": "Enduits", "q": 900, "u": "m²", "tu": 0.8, "effectif": 8, "apres": ["I", "K"] },
+  { "code": "M", "nom": "Menuiseries", "forfait": 4, "effectif": 3, "apres": ["L"] },
+  { "code": "N", "nom": "Carrelage + faïence", "q": 260, "u": "m²", "tu": 1.2, "effectif": 6, "apres": ["L"] },
+  { "code": "O", "nom": "Peinture", "q": 1000, "u": "m²", "tu": 0.35, "effectif": 6, "apres": ["M", "N", "J"] },
+  { "code": "P", "nom": "Nettoyage + réception", "forfait": 2, "effectif": 4, "apres": ["O"] }
+] }

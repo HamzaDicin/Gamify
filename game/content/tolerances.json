@@ -1,0 +1,18 @@
+{
+  "_note": "Toutes ces valeurs sont à valider par l'enseignant.",
+  "coupe": { "bon": 0.01, "limite": 0.03 },
+  "pliage": { "angle": 90, "bon": 2, "limite": 6, "retourElastique": 0.055, "position": 0.01, "positionLimite": 0.03 },
+  "espacementBarres": { "bon": 0.015, "limite": 0.04, "max": 0.25 },
+  "attentes": { "bon": 0.015, "limite": 0.04 },
+  "cales": { "minimum": 4, "porteeMax": 0.75 },
+  "ligature": { "tours": 1.5, "casse": 3.2 },
+  "cisaille": { "distanceMain": 0.20 },
+  "coulage": { "chuteMax": 1.0, "couche": 0.20, "niveau": 0.02 },
+  "vibration": { "rayon": 0.30, "duree": 1.7, "tropLong": 7.0, "retraitMax": 0.45 },
+  "eau": { "affaissementParLitre": 1.5, "affaissementBase": 12, "resistanceParLitre": 1.5 },
+  "cone": { "vitesseMax": 0.55 },
+  "cure": { "jours": 7, "minimum": 0.7 },
+  "regle2m": { "mur": 0.010, "chape": 0.005 },
+  "remblai": { "couche": 0.20 },
+  "tolerancesReponse": 0.01
+}
